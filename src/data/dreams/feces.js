@@ -89,5 +89,6 @@ export default {
     { slug: 'pregnancy', label: '임신 꿈' },
     { slug: 'pig-dream', label: '돼지 꿈' },
     { slug: 'vomiting-dream', label: '토하는 꿈' },
+    { slug: 'cleaning-dream', label: '청소하는 꿈' },
   ],
 }
