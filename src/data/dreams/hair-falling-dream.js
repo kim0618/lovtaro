@@ -78,5 +78,6 @@ export default {
   relatedDreams: [
     { slug: 'teeth-falling', label: '이빨 빠지는 꿈' },
     { slug: 'haircut-dream', label: '머리카락 자르는 꿈' },
+    { slug: 'hair-washing-dream', label: '머리 감는 꿈' },
   ],
 }
