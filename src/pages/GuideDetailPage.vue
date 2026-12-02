@@ -1,4 +1,6 @@
 <script setup>
+import AffiliateCard from '../components/common/AffiliateCard.vue'
+import { affiliateFor } from '../data/affiliate.js'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useHead, SITE_URL, canonicalUrl } from '../composables/useHead.js'
@@ -75,6 +77,11 @@ useHead({
               <h2 v-if="section.heading" class="guide-detail__section-heading">{{ section.heading }}</h2>
               <div class="guide-detail__section-content" v-html="section.content"></div>
             </section>
+          </div>
+
+          <!-- 제휴(2026-12-02, 가이드마다 1개씩 시험). 본문 끝, FAQ 위 -->
+          <div v-if="affiliateFor('guide:' + guide.slug)" class="guide-detail__aff">
+            <AffiliateCard :aff="affiliateFor('guide:' + guide.slug)" />
           </div>
 
           <!-- FAQ -->
@@ -285,6 +292,10 @@ useHead({
 }
 
 /* FAQ */
+.guide-detail__aff {
+  margin-bottom: var(--lt-space-xl);
+}
+
 .guide-detail__faq {
   margin-bottom: var(--lt-space-xl);
 }

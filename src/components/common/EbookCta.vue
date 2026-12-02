@@ -30,6 +30,7 @@ function trackClick() {
        바로 아래 무료 리딩 CTA가 "이 카드가 지금 내 연애에선?"이라고 물으므로 여기서
        같은 질문을 반복하지 않는다. 책이 파는 건 질문이 아니라 찾아보는 완전성이다. -->
   <a
+    v-if="KMONG_EBOOK.active"
     :href="KMONG_EBOOK.url"
     target="_blank"
     rel="noopener"

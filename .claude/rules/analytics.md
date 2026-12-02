@@ -86,8 +86,9 @@ trackEvent('reading_complete', {
 | `mini_copy_link` | `reading_type` | MiniShareBar |
 | `streak_badge_save` | `streak` | [StreakBadge.vue](../../src/components/result/StreakBadge.vue) |
 | `link_page_click` | `label`, `to` | [LinkPage.vue](../../src/pages/LinkPage.vue). `label`에 `kakao_openchat` 추가(2026-07-30) |
-| `cta_click` | `cta_id`, `destination`, `reading_type?`, `location?`, `service?` | 주요 CTA. `cta_id`: `premium_result`(무료리딩→프리미엄), `test_to_reading`(테스트 결과→무료리딩), `premium_kmong`(프리미엄→크몽 주문, `location`=`hero`/`packages`/`final`, `service`=`love`/`reunion`), `premium_see_packages`(리딩 종류 보기→패키지 섹션 스크롤, 서비스 2개 이상일 때만 노출), `premium_copy_template`(사연양식 복사), `contact_kakao`(문의 페이지→카카오 오픈채팅), `ebook_kmong`(카드상세→크몽 전자책 #805211, `location`=`card_detail`, `card_id`=카드 id) |
+| `cta_click` | `cta_id`, `destination`, `reading_type?`, `location?`, `service?` | 주요 CTA. `cta_id`: `premium_result`(무료리딩→프리미엄), `test_to_reading`(테스트 결과→무료리딩), `premium_kmong`(프리미엄→크몽 주문, `location`=`hero`/`packages`/`final`, `service`=`love`/`reunion`), `premium_see_packages`(리딩 종류 보기→패키지 섹션 스크롤, 서비스 2개 이상일 때만 노출), `premium_copy_template`(사연양식 복사), `contact_kakao`(문의 페이지→카카오 오픈채팅), `ebook_kmong`(카드상세→크몽 전자책 #805211, `location`=`card_detail`, `card_id`=카드 id), `affiliate`(2026-12-02~ 텐핑 사주 제휴 카드, `destination`=광고주, `location`=자리 키 예 `reading:재회 가능성`·`dream:ex-lover`·`home`) |
 
+- `affiliate`(2026-12-02 신설, `components/common/AffiliateCard.vue`·`data/affiliate.js`): 프리미엄(크몽)을 `PREMIUM_ON=false`로 숨기고 그 자리에 넣은 텐핑 제휴 카드. 앵커 이동이라 자동 `click`의 `linkUrl = iryan.kr/<코드>`로 상품별 이탈을 센다(코드↔상품 표는 affiliate.js)
 - `premium_kakao`는 2026-07-29 결제 채널을 크몽으로 옮기며 발생 중단. 과거 데이터 조회 시에만 사용
 - `ebook_kmong`도 같은 구조다(2026-08-21 신설, `components/common/EbookCta.vue`). 앵커가 이동하고 `trackEvent`는 이벤트만 쏘므로 자동 `click`의 `linkUrl = kmong.com/gig/805211`로 전자책 이탈을 센다. **리딩(796050·796377)과 URL이 달라 등록 없이도 리딩/전자책 구분이 된다**
 - `premium_kmong`은 **2026-08-11부터 앵커 클릭**이다. `trackKmongClick()`이 `cta_click`만 쏘고 이동은 `<a href>`가 하므로, GA4 자동 `click` 이벤트(`linkUrl = kmong.com/gig/796050|796377`)가 함께 발생한다. **크몽 이탈 수는 이 자동 click으로 센다**(등록 불필요). `cta_id`가 등록되면 `location`별 분해까지 가능해진다

@@ -1,4 +1,6 @@
 <script setup>
+import AffiliateCard from '../components/common/AffiliateCard.vue'
+import { affiliateFor } from '../data/affiliate.js'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useHead, SITE_URL, canonicalUrl } from '../composables/useHead.js'
@@ -112,6 +114,11 @@ useHead({
                 <span class="dream-detail__inline-cta-action">지금 내 관계는 어떤 카드일까요? →</span>
               </router-link>
             </template>
+          </div>
+
+          <!-- 제휴(2026-12-02, 꿈마다 1개씩 시험). 본문을 다 읽은 뒤 FAQ 위 -->
+          <div v-if="affiliateFor('dream:' + dream.slug)" class="dream-detail__aff">
+            <AffiliateCard :aff="affiliateFor('dream:' + dream.slug)" />
           </div>
 
           <!-- FAQ -->
@@ -353,6 +360,10 @@ useHead({
 }
 
 /* FAQ */
+.dream-detail__aff {
+  margin-bottom: var(--lt-space-xl);
+}
+
 .dream-detail__faq {
   margin-bottom: var(--lt-space-xl);
 }

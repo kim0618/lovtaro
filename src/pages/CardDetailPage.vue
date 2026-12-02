@@ -1,4 +1,7 @@
 <script setup>
+import AffiliateCard from '../components/common/AffiliateCard.vue'
+import { affiliateFor } from '../data/affiliate.js'
+import { KMONG_EBOOK } from '../data/kmong.js'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useHead, SITE_URL } from '../composables/useHead.js'
@@ -116,8 +119,12 @@ const energyLabel = { positive: '긍정적 에너지', neutral: '중립적 에�
            누르는 순간 이 페이지를 떠나지만, 전자책은 새 탭이라 사람을 뺏지 않는다.
            뺏지 않는 CTA를 먼저 보여야 둘 다 산다. 정/역방향을 다 읽고도 "내 상황"이
            안 나온 지점이 책의 소구가 가장 선명한 자리이기도 하다. -->
-      <SectionBlock spacing="md">
+      <SectionBlock v-if="KMONG_EBOOK.active || affiliateFor('card:' + card.id)" spacing="md">
         <EbookCta :card-name="card.name" :card-id="card.id" location="card_detail" />
+        <!-- 전자책이 꺼진 동안 같은 자리에 제휴(2026-12-02) -->
+        <div v-if="affiliateFor('card:' + card.id)" class="card-detail__aff">
+          <AffiliateCard :aff="affiliateFor('card:' + card.id)" />
+        </div>
       </SectionBlock>
 
       <!-- 리딩 CTA -->
@@ -158,6 +165,10 @@ const energyLabel = { positive: '긍정적 에너지', neutral: '중립적 에�
 </template>
 
 <style scoped>
+.card-detail__aff {
+  padding: 0 var(--lt-space-md);
+}
+
 .card-detail__hero {
   position: relative;
   text-align: center;

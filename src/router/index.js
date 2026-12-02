@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { PREMIUM_ON } from '../data/kmong.js'
 
 const routes = [
   {
@@ -126,11 +127,10 @@ const routes = [
     name: 'dream-detail',
     component: () => import('../pages/DreamDetailPage.vue'),
   },
-  {
-    path: '/premium',
-    name: 'premium',
-    component: () => import('../pages/PremiumPage.vue'),
-  },
+  // 프리미엄 스위치(data/kmong.js PREMIUM_ON)가 꺼져 있으면 홈으로 보낸다(2026-12-02)
+  PREMIUM_ON
+    ? { path: '/premium', name: 'premium', component: () => import('../pages/PremiumPage.vue') }
+    : { path: '/premium', redirect: '/' },
   {
     // 운영자 전용 카드 뽑기 도구 (검색 비노출·sitemap 제외·미링크)
     path: '/rt-draw-k39f2',

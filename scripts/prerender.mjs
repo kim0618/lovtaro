@@ -17,7 +17,7 @@ import { execFileSync } from 'child_process'
 import { fileURLToPath } from 'url'
 import { getCardSeoOverride } from '../src/data/cardSeoOverrides.js'
 import { TESTS } from '../src/data/tests/index.js'
-import { KMONG_EBOOK, EBOOK_PRICE } from '../src/data/kmong.js'
+import { KMONG_EBOOK, EBOOK_PRICE, PREMIUM_ON } from '../src/data/kmong.js'
 import { topic } from '../src/utils/josa.js'
 import { NEWYEAR_SEO, NEWYEAR_YEAR, NEWYEAR_LABEL, NEWYEAR_POSITIONS, NEWYEAR_POSITION_LABELS, NEWYEAR_POSITION_THEMES, NEWYEAR_FAQ } from '../src/data/readings/newyear.js'
 
@@ -76,6 +76,7 @@ const ROUTES = [
     title: '러브타로 - 두 사람의 마음과 관계의 방향 | Lovtaro',
     description: '나의 마음, 상대의 에너지, 관계의 방향. 세 장의 카드로 사랑의 흐름을 깊이 읽어봅니다. 무료 러브타로 스프레드 리딩.',
   },
+  // PREMIUM_ON이 false면 아래 filter로 빠진다(프리렌더·sitemap 모두 제외)
   {
     path: '/premium',
     title: '1:1 편지 리딩 - 러브타로',
@@ -171,6 +172,8 @@ const ROUTES = [
     description: '연애 타로 카드 해석 가이드. 메이저 아르카나 연애 의미, 상황별 타로 읽는 법, 재회·썸·이별 타로 조합까지. Lovtaro 연애 타로 가이드.',
   },
 ]
+// 프리미엄 스위치가 꺼져 있으면 /premium은 찍지 않는다(sitemap에서도 빠짐, SPA는 홈으로 redirect)
+if (!PREMIUM_ON) ROUTES.splice(ROUTES.findIndex(r => r.path === '/premium'), 1)
 
 // ── 가이드 글 배열 (글 추가 시 여기에도 등록) ─────────────────────────────
 // { slug, title, description, createdAt, ogImage? }
@@ -3557,7 +3560,7 @@ function buildCardBodyHtml(card) {
 
   // EbookCta.vue와 동일 - 크롤러가 카드->전자책 판매 경로를 보도록. 문구가 갈라지면
   // 프리렌더 본문과 하이드레이션 결과가 어긋나므로 한쪽만 고치지 말 것.
-  const ebook = `<a href="${KMONG_EBOOK.url}" target="_blank" rel="noopener" class="ebook-cta"><span class="ebook-cta__label">전자책 · ${escapeHtml(KMONG_EBOOK.label)}</span><span class="ebook-cta__title">${escapeHtml(topic(card.name))} 솔로 · 썸 · 연애 중 · 이별 후에 각각 다르게 읽혀요</span><span class="ebook-cta__desc">이 페이지는 카드 한 장이 가진 뜻이에요. 책에는 78장을 네 가지 관계 상태로 나눠 읽은 ${KMONG_EBOOK.entries}가지 해석을 한 권에 모았어요. 카드를 뽑을 때마다 찾아보는 사전으로 만들었어요.</span><span class="ebook-cta__foot"><span class="ebook-cta__meta">PDF ${KMONG_EBOOK.pages}페이지 · ${EBOOK_PRICE}</span></span></a>`
+  const ebook = !KMONG_EBOOK.active ? '' : `<a href="${KMONG_EBOOK.url}" target="_blank" rel="noopener" class="ebook-cta"><span class="ebook-cta__label">전자책 · ${escapeHtml(KMONG_EBOOK.label)}</span><span class="ebook-cta__title">${escapeHtml(topic(card.name))} 솔로 · 썸 · 연애 중 · 이별 후에 각각 다르게 읽혀요</span><span class="ebook-cta__desc">이 페이지는 카드 한 장이 가진 뜻이에요. 책에는 78장을 네 가지 관계 상태로 나눠 읽은 ${KMONG_EBOOK.entries}가지 해석을 한 권에 모았어요. 카드를 뽑을 때마다 찾아보는 사전으로 만들었어요.</span><span class="ebook-cta__foot"><span class="ebook-cta__meta">PDF ${KMONG_EBOOK.pages}페이지 · ${EBOOK_PRICE}</span></span></a>`
 
   return `<div class="card-detail">${hero}${section('정방향', 'upright', card.upright)}${section('역방향', 'reversed', card.reversed)}${ebook}${cta}</div>`
 }

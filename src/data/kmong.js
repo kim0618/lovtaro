@@ -8,6 +8,13 @@
  *   심사 대기 중인 서비스를 true로 두면 사이트에서 죽은 링크로 나간다.
  */
 
+/**
+ * 프리미엄(크몽 1:1 편지 리딩·전자책) 노출 스위치. 2026-12-02 사업자 미등록이라 전부 숨김
+ * (사용자: "나중에 살릴 수도 있으니 안 보이게"). true로 바꾸면 홈·링크·리딩 결과·카드 상세·
+ * 문의 페이지·/premium 페이지·sitemap이 예전대로 돌아온다.
+ */
+export const PREMIUM_ON = false
+
 export const KMONG_SERVICES = [
   {
     id: 'love',
@@ -68,7 +75,7 @@ export const KMONG_EBOOK = {
   pages: 86,
   /** 78장 × 관계상태 4가지 */
   entries: 312,
-  active: true,
+  active: PREMIUM_ON,
 }
 
 export const EBOOK_PRICE = formatPrice(KMONG_EBOOK.price)

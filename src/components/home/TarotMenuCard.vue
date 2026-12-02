@@ -1,5 +1,6 @@
 <script setup>
 import { useRouter } from 'vue-router'
+import { trackEvent } from '../../utils/gtag.js'
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -9,6 +10,9 @@ const props = defineProps({
   featured: { type: Boolean, default: false },
   premium: { type: Boolean, default: false },
   hero: { type: Boolean, default: false },
+  /** 외부(제휴) 링크. 있으면 새 창 <a>로 연다(2026-12-02) */
+  href: { type: String, default: '' },
+  affKey: { type: String, default: '' },
 })
 
 const router = useRouter()
@@ -42,6 +46,23 @@ const router = useRouter()
   </button>
 
   <!-- Default variant: list item -->
+  <a
+    v-else-if="href"
+    class="tarot-menu-card tarot-menu-card--premium"
+    :href="href"
+    target="_blank"
+    rel="sponsored noopener"
+    @click="trackEvent('cta_click', { cta_id: 'affiliate', destination: 'tenping', location: affKey })"
+  >
+    <div class="tarot-menu-card__body">
+      <span v-if="tag" class="tarot-menu-card__tag">{{ tag }}</span>
+      <div class="tarot-menu-card__text">
+        <h3 class="tarot-menu-card__title">{{ title }}</h3>
+        <p class="tarot-menu-card__desc">{{ description }}</p>
+      </div>
+    </div>
+    <span class="tarot-menu-card__arrow" aria-hidden="true">&#8594;</span>
+  </a>
   <button
     v-else
     class="tarot-menu-card"
@@ -61,6 +82,8 @@ const router = useRouter()
 
 <style scoped>
 .tarot-menu-card {
+  text-decoration: none;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;

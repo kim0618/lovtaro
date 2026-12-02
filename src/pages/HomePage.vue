@@ -1,6 +1,9 @@
 <script setup>
 import { useHead, SITE_URL } from '../composables/useHead.js'
-import { PRICE_FROM } from '../data/kmong.js'
+import { PRICE_FROM, PREMIUM_ON } from '../data/kmong.js'
+import { affiliateFor } from '../data/affiliate.js'
+
+const affHome = affiliateFor('home')
 import { NEWYEAR_LABEL } from '../data/readings/newyear.js'
 import AppShell from '../components/common/AppShell.vue'
 
@@ -28,7 +31,9 @@ import BottomNavSection from '../components/home/BottomNavSection.vue'
 import TrustNoticeBlock from '../components/home/TrustNoticeBlock.vue'
 
 const readingItems = [
-  {
+  // 프리미엄이 꺼진 동안 그 자리에 제휴 한 줄(2026-12-02)
+  !PREMIUM_ON && affHome && { title: affHome.title, description: affHome.desc, to: affHome.href, href: affHome.href, affKey: 'home', tag: '광고' },
+  PREMIUM_ON && {
     title: '1:1 편지 리딩',
     description: `사연을 카드 3장으로 풀어 편지로 · ${PRICE_FROM}`,
     to: '/premium/',
@@ -91,7 +96,7 @@ const readingItems = [
     tag: '',
     featured: false,
   },
-]
+].filter(Boolean)
 </script>
 
 <template>

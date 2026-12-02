@@ -1,13 +1,17 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import { trackEvent } from '../../utils/gtag.js'
-import { PRICE_FROM, KMONG_EBOOK, EBOOK_PRICE } from '../../data/kmong.js'
+import { PRICE_FROM, KMONG_EBOOK, EBOOK_PRICE, PREMIUM_ON } from '../../data/kmong.js'
+import { affiliateFor } from '../../data/affiliate.js'
+import AffiliateCard from '../common/AffiliateCard.vue'
 
 const props = defineProps({
   readingType: { type: String, default: '' },
 })
 
 const router = useRouter()
+/* 프리미엄이 꺼진 동안(2026-12-02~) 같은 자리에 리딩 종류에 맞는 제휴 카드 */
+const aff = affiliateFor('reading:' + props.readingType)
 
 function goPremium() {
   trackEvent('cta_click', {
@@ -34,7 +38,9 @@ function trackEbookClick() {
 </script>
 
 <template>
-  <div class="premium-cta-group">
+  <!-- 결과 화면의 다른 블록(CautionSection 등)처럼 좌우 여백을 직접 준다 -->
+  <div v-if="!PREMIUM_ON && aff" class="aff-wrap"><AffiliateCard :aff="aff" /></div>
+  <div v-if="PREMIUM_ON" class="premium-cta-group">
   <!-- 무료 리딩을 막 끝낸 사람에게 보이는 CTA. "더 깊게" 같은 모호한 말 대신
        무료(카드가 가진 뜻)와 유료(사연에 맞춰 쓴 편지)의 실제 차이를 적는다.
        리딩 완료 3,629건 대비 프리미엄 도달 1.4%가 이 문구에서 막혔다. -->
@@ -69,6 +75,10 @@ function trackEbookClick() {
 </template>
 
 <style scoped>
+.aff-wrap {
+  padding: 0 var(--lt-space-md);
+}
+
 .premium-cta-group {
   display: flex;
   flex-direction: column;

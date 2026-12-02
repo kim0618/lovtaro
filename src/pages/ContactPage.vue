@@ -3,6 +3,7 @@ import { useHead, SITE_URL } from '../composables/useHead.js'
 import AppShell from '../components/common/AppShell.vue'
 import PageContainer from '../components/ui/PageContainer.vue'
 import { trackEvent } from '../utils/gtag.js'
+import { PREMIUM_ON } from '../data/kmong.js'
 import {
   KAKAO_OPENCHAT_URL,
   INSTAGRAM_URL,
@@ -87,9 +88,9 @@ useHead({
           <p>
             실시간 상담 창구가 아니라 확인하는 대로 순차적으로 답변드립니다.
             타로 해석 요청, 개인 상담, 미래 예언 요청에는 답변드리기 어렵습니다.
-            사연을 카드로 풀어보길 원하시면 1:1 편지 리딩을 이용해 주세요.
+            <template v-if="PREMIUM_ON">사연을 카드로 풀어보길 원하시면 1:1 편지 리딩을 이용해 주세요.</template>
           </p>
-          <p class="contact__note">
+          <p v-if="PREMIUM_ON" class="contact__note">
             <router-link to="/premium/">1:1 편지 리딩 안내 보기</router-link>
           </p>
         </section>

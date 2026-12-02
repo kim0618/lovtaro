@@ -2,7 +2,10 @@
 import { useRouter } from 'vue-router'
 import { useHead } from '../composables/useHead.js'
 import { trackEvent } from '../utils/gtag.js'
-import { PRICE_FROM } from '../data/kmong.js'
+import { PRICE_FROM, PREMIUM_ON } from '../data/kmong.js'
+import { affiliateFor } from '../data/affiliate.js'
+
+const affLink = affiliateFor('link')
 import { NEWYEAR_LABEL } from '../data/readings/newyear.js'
 import {
   KAKAO_OPENCHAT_URL,
@@ -23,7 +26,9 @@ const router = useRouter()
 // 연락 올까(9→3)·재회(8→4)는 하단 자리에서도 상위 실적, 심리테스트(2→8)·궁합(5→9)은 그 반대.
 // 중위권(러브타로·Yes/No·오늘의 카드)은 세션 차이가 표본 오차 안이라 건드리지 않는다.
 const links = [
-  { label: '1:1 편지 리딩', desc: `사연을 카드 3장으로 풀어 편지로 · ${PRICE_FROM}`, to: '/premium/', premium: true },
+  // 프리미엄이 꺼진 동안 그 자리에 제휴 한 줄(2026-12-02). 새 창 <a>, 광고 표시
+  !PREMIUM_ON && affLink && { label: affLink.title, desc: affLink.desc, to: affLink.href, href: affLink.href, ad: true, premium: true },
+  PREMIUM_ON && { label: '1:1 편지 리딩', desc: `사연을 카드 3장으로 풀어 편지로 · ${PRICE_FROM}`, to: '/premium/', premium: true },
   { label: NEWYEAR_LABEL, desc: '네 계절의 카드로 보는 올해 연애 흐름', to: '/reading/newyear/', tag: '시즌' },
   { label: '상대방 속마음 타로', desc: '그 사람의 진짜 마음 읽기', to: '/reading/mind/', hot: true, featured: true },
   { label: '연락 올까 타로', desc: '연락의 기류가 있는지 확인', to: '/reading/contact/', hot: true, featured: true },
@@ -34,7 +39,7 @@ const links = [
   { label: '연애 심리테스트', desc: '이상형 · 전생 · 짝사랑 타로 테스트', to: '/test/', tag: 'NEW' },
   { label: '궁합 타로', desc: '두 사람의 케미와 궁합 점수 확인', to: '/reading/compatibility/' },
   { label: '3카드 리딩', desc: '과거 · 현재 · 미래 흐름 읽기', to: '/reading/3cards/' },
-]
+].filter(Boolean)
 
 function go(link) {
   trackEvent('link_page_click', { label: link.label, to: link.to })
@@ -53,22 +58,27 @@ function go(link) {
     </div>
 
     <div class="link-page__links">
-      <button
+      <component
+        :is="link.href ? 'a' : 'button'"
         v-for="link in links"
         :key="link.to"
         class="link-page__item"
         :class="{ 'link-page__item--hot': link.featured, 'link-page__item--premium': link.premium }"
-        @click="go(link)"
+        :href="link.href || undefined"
+        :target="link.href ? '_blank' : undefined"
+        :rel="link.href ? 'sponsored noopener' : undefined"
+        @click="link.href ? trackEvent('cta_click', { cta_id: 'affiliate', destination: 'tenping', location: 'link' }) : go(link)"
       >
         <div class="link-page__text">
           <span class="link-page__label">{{ link.label }}</span>
           <span class="link-page__desc">{{ link.desc }}</span>
         </div>
-        <span v-if="link.premium" class="link-page__premium">프리미엄</span>
+        <span v-if="link.ad" class="link-page__premium">광고</span>
+        <span v-else-if="link.premium" class="link-page__premium">프리미엄</span>
         <span v-else-if="link.hot" class="link-page__hot">HOT</span>
         <span v-else-if="link.tag" class="link-page__tag">{{ link.tag }}</span>
         <span class="link-page__arrow">&#8594;</span>
-      </button>
+      </component>
     </div>
 
     <div class="link-page__social">
@@ -166,6 +176,8 @@ function go(link) {
 }
 
 .link-page__item {
+  text-decoration: none;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 12px;
