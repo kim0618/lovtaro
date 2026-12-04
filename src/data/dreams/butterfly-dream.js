@@ -83,5 +83,6 @@ export default {
   relatedDreams: [
     { slug: 'flower-dream', label: '꽃 꿈' },
     { slug: 'old-friend', label: '옛 친구 꿈' },
+    { slug: 'bee-dream', label: '벌 꿈' },
   ],
 }
