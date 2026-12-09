@@ -83,5 +83,6 @@ export default {
   relatedDreams: [
     { slug: 'message-dream', label: '연락 오는 꿈' },
     { slug: 'reunion-dream', label: '재회하는 꿈' },
+    { slug: 'crow-dream', label: '까마귀 꿈' },
   ],
 }
