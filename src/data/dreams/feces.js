@@ -90,5 +90,6 @@ export default {
     { slug: 'pig-dream', label: '돼지 꿈' },
     { slug: 'vomiting-dream', label: '토하는 꿈' },
     { slug: 'cleaning-dream', label: '청소하는 꿈' },
+    { slug: 'urine-dream', label: '오줌 꿈' },
   ],
 }
