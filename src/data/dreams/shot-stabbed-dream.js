@@ -80,5 +80,6 @@ export default {
     { slug: 'killing-dream', label: '사람 죽이는 꿈' },
     { slug: 'death-dream', label: '죽는 꿈' },
     { slug: 'chase-dream', label: '쫓기는 꿈' },
+    { slug: 'hurt-dream', label: '다치는 꿈' },
   ],
 }

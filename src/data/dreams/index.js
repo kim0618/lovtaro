@@ -9,6 +9,7 @@
  * 전통 해몽(근거) 위에 러브타로의 연애 각도(브랜드)를 얹고, 가능성의 언어로 쓴다.
  */
 
+import hurtDream from './hurt-dream.js'
 import corpseDream from './corpse-dream.js'
 import urineDream from './urine-dream.js'
 import crowDream from './crow-dream.js'
@@ -130,6 +131,7 @@ import trappedDream from './trapped-dream.js'
 import motherDream from './mother-dream.js'
 
 const dreams = [
+  hurtDream,
   corpseDream,
   urineDream,
   crowDream,

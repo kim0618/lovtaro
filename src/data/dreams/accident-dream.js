@@ -85,5 +85,6 @@ export default {
     { slug: 'death-dream', label: '죽는 꿈' },
     { slug: 'cheating-dream', label: '바람 피우는 꿈' },
     { slug: 'crying', label: '우는 꿈' },
+    { slug: 'hurt-dream', label: '다치는 꿈' },
   ],
 }
