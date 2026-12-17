@@ -89,6 +89,7 @@ export default {
     { slug: 'reconcile-dream', label: '화해하는 꿈' },
     { slug: 'reunion-dream', label: '재회하는 꿈' },
     { slug: 'breakup', label: '헤어지는 꿈' },
+    { slug: 'hitting-dream', label: '때리는 꿈' },
     { slug: 'killing-dream', label: '사람 죽이는 꿈' },
     { slug: 'old-friend', label: '옛 친구 꿈' },
     { slug: 'mother-dream', label: '엄마 꿈' },
