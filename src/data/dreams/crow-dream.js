@@ -79,5 +79,6 @@ export default {
   relatedDreams: [
     { slug: 'bird-dream', label: '새 꿈' },
     { slug: 'death-dream', label: '죽는 꿈' },
+    { slug: 'eagle-dream', label: '독수리 꿈' },
   ],
 }
